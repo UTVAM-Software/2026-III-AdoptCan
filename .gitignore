@@ -1,2 +1,3 @@
 # Configuración local de la base de datos
 /config/conexion.local.php
+/.clever.json

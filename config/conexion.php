@@ -2,17 +2,21 @@
 
 $configFile = __DIR__ . '/conexion.local.php';
 
-if (!file_exists($configFile)) {
-    exit("Falta la configuración de conexión. Ejecuta instalar.bat.");
+$host = getenv('DB_HOST') ?: getenv('MYSQL_ADDON_HOST');
+$puerto = getenv('DB_PORT') ?: getenv('MYSQL_ADDON_PORT');
+$base_datos = getenv('DB_NAME') ?: getenv('MYSQL_ADDON_DB');
+$usuario = getenv('DB_USER') ?: getenv('MYSQL_ADDON_USER');
+$contrasena = getenv('DB_PASSWORD') ?: getenv('MYSQL_ADDON_PASSWORD');
+
+if (!$host && file_exists($configFile)) {
+    $config = require $configFile;
+
+    $host = $config['host'];
+    $puerto = $config['puerto'];
+    $base_datos = $config['base_datos'];
+    $usuario = $config['usuario'];
+    $contrasena = $config['contrasena'];
 }
-
-$config = require $configFile;
-
-$host = $config['host'];
-$puerto = $config['puerto'];
-$base_datos = $config['base_datos'];
-$usuario = $config['usuario'];
-$contrasena = $config['contrasena'];
 
 try {
     $conexion = new PDO(
