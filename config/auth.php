@@ -5,16 +5,18 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+$baseUrl = getenv('CC_APP_NAME') ? '' : '/2026-III-AdoptCan';
+
 /**
  * Verifica que exista una sesión iniciada
  * y que el usuario siga activo.
  */
 function verificarSesion() {
 
-    global $conexion;
+    global $conexion, $baseUrl;
 
     if (!isset($_SESSION['usuario_id'])) {
-        header("Location: /2026-III-AdoptCan/login.php");
+        header("Location: " . $baseUrl . "/login.php");
         exit;
     }
 
@@ -32,7 +34,7 @@ function verificarSesion() {
         session_unset();
         session_destroy();
 
-        header("Location: /2026-III-AdoptCan/login.php");
+        header("Location: " . $baseUrl . "/login.php");
         exit;
     }
 }
